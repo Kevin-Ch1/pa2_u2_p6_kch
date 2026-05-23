@@ -1,5 +1,7 @@
 package ec.edu.uce.domain.application.service;
 
+import java.util.List;
+
 import ec.edu.uce.domain.infrastructure.repository.EstudianteRepository;
 import ec.edu.uce.domain.model.Estudiante;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -26,5 +28,17 @@ public class EstudianteService {
 
     public void eliminar(Integer id){
         this.estudianteRepository.eliminar(id);
+    }
+
+    public List<Estudiante> buscarTodos(){
+        return this.estudianteRepository.seleccionarTodos();
+    }
+
+    public List<Estudiante> consultarPorNombre(String nombre){
+        return this.estudianteRepository.buscarPorNomber(nombre);
+    }
+
+    public Estudiante consultarPorCedula(String cedula){
+        return this.estudianteRepository.seleccionarPorCedula(cedula);
     }
 }

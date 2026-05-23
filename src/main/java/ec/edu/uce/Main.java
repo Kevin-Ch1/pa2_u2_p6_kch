@@ -1,6 +1,6 @@
 package ec.edu.uce;
 
-import java.time.LocalDate;
+import java.util.List;
 
 import ec.edu.uce.domain.application.service.EstudianteService;
 import ec.edu.uce.domain.model.Estudiante;
@@ -23,25 +23,15 @@ public class Main {
 
         @Override
         public int run(String... args) {
-            Estudiante e1 = new Estudiante();
-            e1.setNombre("May");
-            e1.setApellido("Flores");
-            e1.setFechaNacimiento(LocalDate.of(2004,05,25));
-            e1.setGenero("F");
-            // estudianteService.guardar(e1);
-            System.out.println("Estudiante guardado");
 
-            System.out.println("Estudiante encontrado: " + estudianteService.buscar(2).getNombre() + 
-            " con id: " + estudianteService.buscar(2).getId());
+            System.out.println("*********** Todos los datos ***********");
+            estudianteService.buscarTodos().forEach(System.out::println);
 
-            Estudiante e2 = estudianteService.buscar(2);
-            e2.setNombre("Polo");
-            e2.setApellido("Marco");
-            e2.setGenero("M");
+            System.out.println("*********** Consultando estudiante por Nombre ***********");
+            estudianteService.consultarPorNombre("Kevin").forEach(System.out::println);
 
-            estudianteService.actualizar(e2);
-
-            estudianteService.eliminar(6);
+            System.out.println("*********** Consultando estudiante por Cedula ***********");
+            System.out.println(estudianteService.consultarPorCedula("1778945612"));
 
             return 0;
         }

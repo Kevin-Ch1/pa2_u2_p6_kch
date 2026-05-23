@@ -27,6 +27,9 @@ public class Estudiante {
     @Column(name = "estu_id") // Nomenclatura de las columnas (recomendable)
     private Integer id; // Clave primaria
 
+    @Column(name = "estu_cedula")
+    private String cedula;
+
     @Column(name = "estu_nombre")
     private String nombre;
 
@@ -78,6 +81,20 @@ public class Estudiante {
 
     public void setGenero(String genero) {
         this.genero = genero;
+    }
+
+    public String getCedula() {
+        return cedula;
+    }
+
+    public void setCedula(String cedula) {
+        this.cedula = cedula;
+    }
+
+    @Override
+    public String toString() {
+        return "Estudiante [id=" + id + ", cedula=" + cedula + ", nombre=" + nombre + ", apellido=" + apellido
+                + ", genero=" + genero + ", fechaNacimiento=" + fechaNacimiento + "]";
     }
 
 }

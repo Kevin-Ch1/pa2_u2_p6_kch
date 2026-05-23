@@ -1,9 +1,12 @@
 package ec.edu.uce.domain.infrastructure.repository;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Estudiante;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -12,7 +15,6 @@ public class EstudianteRespositoryImpl implements EstudianteRepository {
 
     @Inject
     private EntityManager em;
-    
 
     @Override
     public void crear(Estudiante estudiante) {
@@ -38,6 +40,34 @@ public class EstudianteRespositoryImpl implements EstudianteRepository {
         this.em.remove(this.seleccionarPorId(id));
     }
 
-    
+    // 1. Query
+    // 1.1 TypedQuery
+    @Override
+    public List<Estudiante> seleccionarTodos() {
+        TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e", Estudiante.class);
+        return miQuery.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> buscarPorNomber(String nombre) {
+        // :nombre1 es darle un nombre a una variable, no lo que viene como atributo del
+        // metodo
+        TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.nombre = :nombre1",
+                Estudiante.class);
+        // Para :nombre1 con que se debe remplzar
+        miQuery.setParameter("nombre1", nombre);
+        return miQuery.getResultList();
+    }
+
+    @Override
+    public Estudiante seleccionarPorCedula(String cedula) {
+        TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.cedula = :cedula",Estudiante.class);
+        miQuery.setParameter("cedula", cedula);
+        // Retorna un solo resultado, da error si hay más de un resultado
+        //return miQuery.getSingleResult();
+        // Retorna el primero resultado
+        //return miQuery.getResultList().get(0);
+        return miQuery.getResultList().getLast();
+    }
 
 }
