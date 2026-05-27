@@ -1,13 +1,16 @@
 package ec.edu.uce;
 
-import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 
-import ec.edu.uce.domain.application.service.EstudianteService;
-import ec.edu.uce.domain.model.Estudiante;
+import ec.edu.uce.domain.application.service.ProfesorService;
+import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
+import jakarta.persistence.criteria.LocalDateField;
 
 @QuarkusMain
 public class Main {
@@ -19,20 +22,28 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
+        private ProfesorService profesorService;
 
         @Override
         public int run(String... args) {
+            
+            // Profesor p = new Profesor();
+            
+            // p.setNombre("Fernanda");
+            // p.setApellido("Matildez");
+            // p.setGenero("F");
+            // p.setCedula("1762348012");
+            // p.setMateria("Matematicas");
+            // p.setSueldo(900.0);
+            // p.setFechaNacimiento(LocalDate.of(1997, 12, 12));
 
-            System.out.println("*********** Todos los datos ***********");
-            estudianteService.buscarTodos().forEach(System.out::println);
+            // profesorService.guardar(p);
 
-            System.out.println("*********** Consultando estudiante por Nombre ***********");
-            estudianteService.consultarPorNombre("Kevin").forEach(System.out::println);
+            profesorService.consultarPorMateria("Cien%").forEach(System.out::println);
+            
+            profesorService.consultarPorGenero("F").forEach(System.out::println);
 
-            System.out.println("*********** Consultando estudiante por Cedula ***********");
-            System.out.println(estudianteService.consultarPorCedula("1778945612"));
-
+            
             return 0;
         }
 
