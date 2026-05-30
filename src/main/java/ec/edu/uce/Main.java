@@ -1,10 +1,6 @@
 package ec.edu.uce;
 
-import java.time.LocalDate;
-import java.util.List;
-
 import ec.edu.uce.domain.application.service.EstudianteService;
-import ec.edu.uce.domain.model.Estudiante;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -25,15 +21,8 @@ public class Main {
         @Override
         public int run(String... args) {
 
-            // System.out.println("*********** Por genero F ***********");
-            // estudianteService.consultarPorGenero("F").forEach(System.out::println);
-            // System.out.println("*********** Por genero M ***********");
-            // estudianteService.consultarPorGeneroTyped("M").forEach(System.out::println);
-
-            // estudianteService.consultarPorRangoFechas(LocalDate.of(2000, 01, 01), LocalDate.of(2026, 05, 31))
-            // .forEach(System.out::println);;
-
-            System.out.println("Total estudiantes: " + estudianteService.consultarTotalEstudiantes());
+            System.out.println("*********** Native Query ***********");
+            estudianteService.buscarTodosNative().forEach(System.out::println);;
 
             return 0;
         }
