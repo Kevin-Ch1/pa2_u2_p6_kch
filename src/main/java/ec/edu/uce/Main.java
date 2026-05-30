@@ -1,5 +1,6 @@
 package ec.edu.uce;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import ec.edu.uce.domain.application.service.EstudianteService;
@@ -24,14 +25,15 @@ public class Main {
         @Override
         public int run(String... args) {
 
-            System.out.println("*********** Todos los datos ***********");
-            estudianteService.buscarTodos().forEach(System.out::println);
+            // System.out.println("*********** Por genero F ***********");
+            // estudianteService.consultarPorGenero("F").forEach(System.out::println);
+            // System.out.println("*********** Por genero M ***********");
+            // estudianteService.consultarPorGeneroTyped("M").forEach(System.out::println);
 
-            System.out.println("*********** Consultando estudiante por Nombre ***********");
-            estudianteService.consultarPorNombre("Kevin").forEach(System.out::println);
+            // estudianteService.consultarPorRangoFechas(LocalDate.of(2000, 01, 01), LocalDate.of(2026, 05, 31))
+            // .forEach(System.out::println);;
 
-            System.out.println("*********** Consultando estudiante por Cedula ***********");
-            System.out.println(estudianteService.consultarPorCedula("1778945612"));
+            System.out.println("Total estudiantes: " + estudianteService.consultarTotalEstudiantes());
 
             return 0;
         }
