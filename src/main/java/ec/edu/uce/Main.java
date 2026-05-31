@@ -1,6 +1,7 @@
 package ec.edu.uce;
 
 import ec.edu.uce.domain.application.service.EstudianteService;
+import ec.edu.uce.domain.application.service.ProfesorService;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -16,13 +17,22 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
+        private ProfesorService profesorService;
 
         @Override
         public int run(String... args) {
 
             System.out.println("*********** Native Query ***********");
-            estudianteService.buscarTodosNative().forEach(System.out::println);;
+            profesorService.buscarTodosNative().forEach(System.out::println);
+
+            System.out.println("*********** Mayor Salario ***********");
+            profesorService.consultarMayorSueldo(2).forEach(System.out::println);;
+
+            System.out.println("*********** Promedio salario ***********");
+            System.out.println("El promedio salario de Profesores: " + profesorService.consultarPromedioSalario());
+            
+            System.out.println("*********** Constar por apellido ***********");
+            profesorService.consultarPorApellido("P%").forEach(System.out::println);;
 
             return 0;
         }
