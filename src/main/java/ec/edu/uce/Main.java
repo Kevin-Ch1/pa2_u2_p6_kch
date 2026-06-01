@@ -1,6 +1,6 @@
 package ec.edu.uce;
 
-import ec.edu.uce.domain.application.service.EstudianteService;
+import ec.edu.uce.application.service.EstudianteService;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;

@@ -1,9 +1,10 @@
-package ec.edu.uce.domain.infrastructure.repository;
+package ec.edu.uce.infrastructure.repository;
 
 import java.time.LocalDate;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Estudiante;
+import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
