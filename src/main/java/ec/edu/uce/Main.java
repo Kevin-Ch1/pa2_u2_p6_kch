@@ -21,8 +21,14 @@ public class Main {
         @Override
         public int run(String... args) {
 
-            System.out.println("*********** Native Query ***********");
-            estudianteService.buscarTodosNative().forEach(System.out::println);;
+            // estudianteService.buscarTodosCriteria().forEach(System.out::println);
+
+            // estudianteService.buscarPorNombreCriteria("Polo").forEach(System.out::println);
+            
+            estudianteService.buscarPorDinamicoCriteria("Kevin", "Chicaiza").forEach(System.out::println);
+            estudianteService.buscarPorDinamicoCriteria(null, "Chicaiza").forEach(System.out::println);
+            estudianteService.buscarPorDinamicoCriteria("Kevin", null).forEach(System.out::println);
+            estudianteService.buscarPorDinamicoCriteria(null, null).forEach(System.out::println);
 
             return 0;
         }

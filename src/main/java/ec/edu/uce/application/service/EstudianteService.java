@@ -63,4 +63,16 @@ public class EstudianteService {
         return this.estudianteRepository.seleccionarTodosNative();
     }
 
+    public List<Estudiante> buscarTodosCriteria(){
+        return this.estudianteRepository.seleccionarTodosCriteria();
+    }
+
+    public List<Estudiante> buscarPorNombreCriteria(String nombre){
+        return this.estudianteRepository.seleccionarPorNomberCriteria(nombre);
+    }
+
+    public List<Estudiante> buscarPorDinamicoCriteria(String nombre, String apellido){
+        return this.estudianteRepository.seleccionarDinamicoCriteria(nombre, apellido);
+    }
+    
 }
