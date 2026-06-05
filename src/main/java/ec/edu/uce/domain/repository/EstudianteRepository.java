@@ -33,6 +33,7 @@ public interface EstudianteRepository {
 
     public List<Estudiante> seleccionarTodosNative();
 
+    // Criteria Api Query
     public List<Estudiante> seleccionarTodosCriteria();
 
     public List<Estudiante> seleccionarPorNomberCriteria(String nombre);
