@@ -3,6 +3,7 @@ package ec.edu.uce;
 import java.time.LocalDateTime;
 
 import ec.edu.uce.application.service.CiudadanoService;
+import ec.edu.uce.application.service.EmpleadoService;
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.domain.model.Ciudadano;
 import ec.edu.uce.domain.model.Empleado;
@@ -22,16 +23,28 @@ public class Main {
 
         @Inject
         private CiudadanoService ciudadanoService;
+        
+        @Inject
+        private EmpleadoService empleadoService;
 
         @Override
         public int run(String... args) {
 
+            //Crear un nuevo ciudadano con service, settear con un nuevo empleado con service 
+
             Ciudadano c = new Ciudadano();
 
-            c.setNombre("Kevin Chicaiza");
-            c.setFechaNacimiento(LocalDateTime.of(2004, 9, 8, 3, 0));
+            c.setNombre("Nuevo ");
+            c.setFechaNacimiento(LocalDateTime.of(2004, 9, 8, 8, 0));
+            // this.ciudadanoService.insertar(c);
 
-            ciudadanoService.insertar(c);
+
+            Empleado e = new Empleado();
+            e.setCiudadano(c);
+            e.setFechaIngreso(LocalDateTime.of(2024, 8, 2, 9, 0));
+            e.setSalario(null);
+            this.empleadoService.insertar(e);
+
 
 
             return 0;
