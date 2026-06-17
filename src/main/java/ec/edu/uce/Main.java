@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import ec.edu.uce.application.service.CiudadanoService;
+import ec.edu.uce.application.service.EmpresaService;
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.RegistroFiscalService;
 import ec.edu.uce.domain.model.Ciudadano;
@@ -27,15 +28,22 @@ public class Main {
         @Inject
         private RegistroFiscalService registroFiscalService;
 
+        @Inject
+        private EmpresaService empresaService;
+
         @Override
         public int run(String... args) {
 
             RegistroFiscal rf = new RegistroFiscal();
-            rf.setDireccionFiscal("Ejido");
-            rf.setFechaInscripcion(LocalDate.now());
-            rf.setIdentificadorFiscal("C001");
+            rf.setDireccionFiscal("Magdalena");
+            rf.setFechaInscripcion(LocalDate.of(2021, 6, 25));
+            rf.setIdentificadorFiscal("P005");
 
-            registroFiscalService.insertar(rf);
+            Empresa emp = new Empresa();
+            emp.setRazonSocial("Panaderia El triangulo");
+            emp.setSectorComercial("Panaderia");
+            emp.setRegistroFiscal(rf);
+            this.empresaService.insertar(emp);
             
 
             return 0;

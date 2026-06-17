@@ -1,5 +1,6 @@
 package ec.edu.uce.domain.model;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,6 +17,7 @@ public class Empresa {
 
     @Id
     @SequenceGenerator(name = "seq_empresa_generador", sequenceName = "seq_empresa", allocationSize = 1)
+    
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_empresa_generator")
     @Column(name = "empr_id")
     private Integer id;
@@ -26,7 +28,7 @@ public class Empresa {
     @Column(name = "empr_sectorComercial")
     private String sectorComercial;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "empr_registro_fiscal")
     private RegistroFiscal registroFiscal;
 
