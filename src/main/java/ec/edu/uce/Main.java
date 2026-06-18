@@ -1,12 +1,12 @@
 package ec.edu.uce;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import ec.edu.uce.application.service.CiudadanoService;
-import ec.edu.uce.application.service.EmpleadoService;
-import ec.edu.uce.application.service.EstudianteService;
-import ec.edu.uce.domain.model.Ciudadano;
-import ec.edu.uce.domain.model.Empleado;
+import ec.edu.uce.application.service.ClienteService;
+import ec.edu.uce.domain.model.Cliente;
+import ec.edu.uce.domain.model.Pedido;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -22,30 +22,34 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private CiudadanoService ciudadanoService;
-        
-        @Inject
-        private EmpleadoService empleadoService;
+        private ClienteService clienteService;
 
         @Override
         public int run(String... args) {
 
-            //Crear un nuevo ciudadano con service, settear con un nuevo empleado con service 
+            Cliente cli = new Cliente();
+            cli.setCedula("1789456123");
+            cli.setNombre("Kevin");
 
-            Ciudadano c = new Ciudadano();
+            Pedido p1 = new Pedido();
 
-            c.setNombre("Nuevo ");
-            c.setFechaNacimiento(LocalDateTime.of(2004, 9, 8, 8, 0));
-            // this.ciudadanoService.insertar(c);
+            p1.setTotal(Double.valueOf(10));
+            p1.setCliente(cli);
+            p1.setFecha(LocalDate.of(2026, 10, 10));
 
+            Pedido p2 = new Pedido();
 
-            Empleado e = new Empleado();
-            e.setCiudadano(c);
-            e.setFechaIngreso(LocalDateTime.of(2024, 8, 2, 9, 0));
-            e.setSalario(null);
-            this.empleadoService.insertar(e);
+            p2.setTotal(Double.valueOf(100));
+            p2.setCliente(cli);
+            p2.setFecha(LocalDate.of(2026, 1, 15));
 
+            List<Pedido> pedidos = new ArrayList<>();
+            pedidos.add(p1);
+            pedidos.add(p2);
 
+            cli.setPedidos(pedidos);
+
+            this.clienteService.insertarCli(cli);
 
             return 0;
         }
