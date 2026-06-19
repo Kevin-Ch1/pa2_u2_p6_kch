@@ -5,8 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ec.edu.uce.application.service.ClienteService;
-import ec.edu.uce.domain.model.Cliente;
-import ec.edu.uce.domain.model.Pedido;
+import ec.edu.uce.application.service.MascotaService;
+import ec.edu.uce.domain.model.Mascota;
+import ec.edu.uce.domain.model.RegistroMedico;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -22,34 +23,34 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ClienteService clienteService;
+        private MascotaService mascotaService;
 
         @Override
         public int run(String... args) {
 
-            Cliente cli = new Cliente();
-            cli.setCedula("1789456123");
-            cli.setNombre("Kevin");
+            Mascota mas = new Mascota();
+            mas.setNombre("Tamy");
+            mas.setEspecie("Gato");
+            
+            RegistroMedico res = new RegistroMedico();
+            res.setFechaConsulta(LocalDate.of(2024, 04, 24));
+            res.setDiagnostico("Leve acumulación de sarro dental");
+            res.setTratamiento("Aplicación de vacuna Quíntuple");
+            res.setMascota(mas);
 
-            Pedido p1 = new Pedido();
+            RegistroMedico res1 = new RegistroMedico();
+            res1.setFechaConsulta(LocalDate.of(2025, 01, 04));
+            res1.setDiagnostico("Gastroenteritis aguda");
+            res1.setTratamiento("Inyección de antiemético para detener los vómitos");
+            res1.setMascota(mas);
 
-            p1.setTotal(Double.valueOf(10));
-            p1.setCliente(cli);
-            p1.setFecha(LocalDate.of(2026, 10, 10));
+            List<RegistroMedico> registroMedicos = new ArrayList<>();
+            registroMedicos.add(res);
+            registroMedicos.add(res1);
 
-            Pedido p2 = new Pedido();
+            mas.setRegistrosMedicos(registroMedicos);
 
-            p2.setTotal(Double.valueOf(100));
-            p2.setCliente(cli);
-            p2.setFecha(LocalDate.of(2026, 1, 15));
-
-            List<Pedido> pedidos = new ArrayList<>();
-            pedidos.add(p1);
-            pedidos.add(p2);
-
-            cli.setPedidos(pedidos);
-
-            this.clienteService.insertarCli(cli);
+            this.mascotaService.insertarMasc(mas);
 
             return 0;
         }
