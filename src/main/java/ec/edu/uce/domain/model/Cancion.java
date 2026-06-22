@@ -1,10 +1,15 @@
 package ec.edu.uce.domain.model;
 
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -23,6 +28,9 @@ public class Cancion {
 
     @Column(name = "canc_artista")
     private String artista;
+
+    @ManyToMany(mappedBy = "canciones", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<Playlist> playlists;
 
     public Integer getId() {
         return id;
@@ -48,4 +56,14 @@ public class Cancion {
         this.artista = artista;
     }
 
+    public List<Playlist> getPlaylists() {
+        return playlists;
+    }
+
+    public void setPlaylists(List<Playlist> playlists) {
+        this.playlists = playlists;
+    }
+
+
+    
 }

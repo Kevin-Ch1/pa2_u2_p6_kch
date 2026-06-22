@@ -4,9 +4,13 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import ec.edu.uce.application.service.CancionService;
 import ec.edu.uce.application.service.ClienteService;
+import ec.edu.uce.application.service.PlaylistService;
+import ec.edu.uce.domain.model.Cancion;
 import ec.edu.uce.domain.model.Cliente;
 import ec.edu.uce.domain.model.Pedido;
+import ec.edu.uce.domain.model.Playlist;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -22,34 +26,35 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ClienteService clienteService;
+        private CancionService cancionService;
+
+        @Inject
+        private PlaylistService playlistService;
 
         @Override
         public int run(String... args) {
 
-            Cliente cli = new Cliente();
-            cli.setCedula("1789456123");
-            cli.setNombre("Kevin");
+            // Cancion c1 = new Cancion();
 
-            Pedido p1 = new Pedido();
+            // c1.setArtista("Skillet");
+            // c1.setTitulo("Monster");
 
-            p1.setTotal(Double.valueOf(10));
-            p1.setCliente(cli);
-            p1.setFecha(LocalDate.of(2026, 10, 10));
+            // Cancion c2 = new Cancion();
 
-            Pedido p2 = new Pedido();
+            // c2.setArtista("Mon Laferte");
+            // c2.setTitulo("Tu falta de Querer");
 
-            p2.setTotal(Double.valueOf(100));
-            p2.setCliente(cli);
-            p2.setFecha(LocalDate.of(2026, 1, 15));
+            // Playlist p1 = new Playlist();
+            // p1.setNombreLista("No se");
+            // p1.setUsuarioCreador("Julia");
+            // p1.setCanciones(List.of(c2, c1));
+            // this.playlistService.insertar(p1);
 
-            List<Pedido> pedidos = new ArrayList<>();
-            pedidos.add(p1);
-            pedidos.add(p2);
+            Playlist p2 = this.playlistService.buscaPorId(3);
 
-            cli.setPedidos(pedidos);
-
-            this.clienteService.insertarCli(cli);
+            for(Cancion c : p2.getCanciones()){
+                System.out.println(c.getTitulo());
+            }
 
             return 0;
         }
