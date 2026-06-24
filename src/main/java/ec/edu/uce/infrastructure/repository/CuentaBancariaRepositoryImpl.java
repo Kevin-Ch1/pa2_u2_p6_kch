@@ -20,7 +20,7 @@ public class CuentaBancariaRepositoryImpl implements CuentaBancariaRepository{
     }
 
     @Override
-    public CuentaBancaria seleccionarPorNum(String numCuenta) {
+    public CuentaBancaria seleccionarPorNum(Integer numCuenta) {
         return this.em.find(CuentaBancaria.class, numCuenta);
     }
 

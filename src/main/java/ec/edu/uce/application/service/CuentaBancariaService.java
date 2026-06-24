@@ -15,7 +15,7 @@ public class CuentaBancariaService {
         this.cuentaBancariaRepository.insertar(cuentaBancaria);
     }
 
-    public CuentaBancaria buscarPorNum(String numCuenta){
+    public CuentaBancaria buscarPorNum(Integer numCuenta){
         return this.cuentaBancariaRepository.seleccionarPorNum(numCuenta);
     }
 

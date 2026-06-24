@@ -7,7 +7,7 @@ public interface CuentaBancariaRepository {
 
     public void insertar(CuentaBancaria cuentaBancaria);
 
-    public CuentaBancaria seleccionarPorNum(String numCuenta);
+    public CuentaBancaria seleccionarPorNum(Integer numCuenta);
 
     public void actualizarCuenta(CuentaBancaria cuentaBancaria);
 }

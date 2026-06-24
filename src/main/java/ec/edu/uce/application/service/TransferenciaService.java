@@ -27,12 +27,12 @@ public class TransferenciaService {
     }
 
     @Transactional
-    public void realizarTransferencia(String numCuentaOrigen, String numCuentaDestino, BigDecimal monto) {
+    public void realizarTransferencia(Integer numCuentaOrigen, Integer numCuentaDestino, BigDecimal monto) {
 
         CuentaBancaria cuentaOrigen = this.cbs.buscarPorNum(numCuentaOrigen);
         CuentaBancaria cuentaDestino = this.cbs.buscarPorNum(numCuentaDestino);
 
-        if (cuentaOrigen.getMonto().compareTo(monto) > 0) {
+        if (cuentaOrigen.getMonto().compareTo(monto) >= 0) {
             BigDecimal retiroCuenta = cuentaOrigen.getMonto().subtract(monto);
             BigDecimal añadirCuenta = cuentaDestino.getMonto().add(monto);
 
@@ -41,15 +41,16 @@ public class TransferenciaService {
 
             this.cbs.actualizarCuenta(cuentaDestino);
             this.cbs.actualizarCuenta(cuentaOrigen);
+            Transferencia tran = new Transferencia();
+            tran.setFechaTransferencia(LocalDateTime.now());
+            tran.setMontoTransferencia(monto);
+            tran.setCuentaOrigen(cuentaOrigen);
+            tran.setCuentaDestino(cuentaDestino);
+
+            this.insertar(tran);
+        } else {
+            System.out.println("No hay saldo suficiente en la cuenta origen");
         }
-
-        Transferencia tran = new Transferencia();
-        tran.setFechaTransferencia(LocalDateTime.now());
-        tran.setMontoTransferencia(BigDecimal.valueOf(200));
-        tran.setCuentaOrigen(cuentaOrigen);
-        tran.setCuentaDestino(cuentaDestino);
-
-        this.insertar(tran);
 
     }
 

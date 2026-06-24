@@ -22,7 +22,7 @@ public class Main {
         @Inject
         private CuentaBancariaService cbs;
 
-        @Inject 
+        @Inject
         private TransferenciaService ts;
 
         @Override
@@ -33,18 +33,19 @@ public class Main {
             cb1.setNombrePropietario("Kevin");
             cb1.setNumCuenta("789456123");
             cb1.setMonto(BigDecimal.valueOf(500));
-            //this.cbs.insertar(cb1);
+            // this.cbs.insertar(cb1);
 
             CuentaBancaria cb2 = new CuentaBancaria();
 
             cb2.setNombrePropietario("Ronald");
             cb2.setNumCuenta("123456789");
             cb2.setMonto(BigDecimal.valueOf(600));
-            //this.cbs.insertar(cb2);
+            // this.cbs.insertar(cb2);
 
-            System.out.println(this.cbs.buscarPorNum(cb1.getNumCuenta()).getNombrePropietario());
+            CuentaBancaria cuentaOrigen = this.cbs.buscarPorNum(2);
+            CuentaBancaria cuentaDestino = this.cbs.buscarPorNum(3);
 
-            this.ts.realizarTransferencia(cb1.getNumCuenta(), cb2.getNumCuenta(), BigDecimal.valueOf(200));
+            this.ts.realizarTransferencia(cuentaOrigen.getId(), cuentaDestino.getId(), BigDecimal.valueOf(150));
 
             return 0;
         }

@@ -3,7 +3,6 @@ package ec.edu.uce.domain.model;
 import java.math.BigDecimal;
 import java.util.List;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -12,6 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+
 
 @Entity
 @Table(name = "cuenta_bancaria")
@@ -32,11 +32,11 @@ public class CuentaBancaria {
     @Column(name = "cuen_monto")
     private BigDecimal monto;
 
-    @OneToMany(mappedBy = "cuentaOrigen" , cascade = CascadeType.ALL)
-    private List<Transferencia> transferenciasEnviada;
+    // @OneToMany(mappedBy = "cuentaOrigen")
+    // private List<Transferencia> transferenciasEnviada;
 
-    @OneToMany(mappedBy = "cuentaDestino", cascade = CascadeType.ALL)
-    private List<Transferencia> transferenciaRecibida;
+    // @OneToMany(mappedBy = "cuentaDestino")
+    // private List<Transferencia> transferenciaRecibida;
 
     public Integer getId() {
         return id;
@@ -70,20 +70,20 @@ public class CuentaBancaria {
         this.monto = monto;
     }
 
-    public List<Transferencia> getTransferenciasEnviada() {
-        return transferenciasEnviada;
-    }
+    // public List<Transferencia> getTransferenciasEnviada() {
+    //     return transferenciasEnviada;
+    // }
 
-    public void setTransferenciasEnviada(List<Transferencia> transferenciasEnviada) {
-        this.transferenciasEnviada = transferenciasEnviada;
-    }
+    // public void setTransferenciasEnviada(List<Transferencia> transferenciasEnviada) {
+    //     this.transferenciasEnviada = transferenciasEnviada;
+    // }
 
-    public List<Transferencia> getTransferenciaRecibida() {
-        return transferenciaRecibida;
-    }
+    // public List<Transferencia> getTransferenciaRecibida() {
+    //     return transferenciaRecibida;
+    // }
 
-    public void setTransferenciaRecibida(List<Transferencia> transferenciaRecibida) {
-        this.transferenciaRecibida = transferenciaRecibida;
-    } 
+    // public void setTransferenciaRecibida(List<Transferencia> transferenciaRecibida) {
+    //     this.transferenciaRecibida = transferenciaRecibida;
+    // }
 
 }
