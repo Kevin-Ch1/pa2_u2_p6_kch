@@ -15,8 +15,8 @@ public class CuentaBancariaService {
         this.cuentaBancariaRepository.insertar(cuentaBancaria);
     }
 
-    public CuentaBancaria buscarPorNum(Integer id){
-        return this.cuentaBancariaRepository.seleccionarPorId(id);
+    public CuentaBancaria buscarPorNum(String numCuenta){
+        return this.cuentaBancariaRepository.seleccionarPorNum(numCuenta);
     }
 
     public void actualizarCuenta(CuentaBancaria cuentaBancaria){

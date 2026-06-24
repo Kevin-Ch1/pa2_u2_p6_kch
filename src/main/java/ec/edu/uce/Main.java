@@ -32,15 +32,19 @@ public class Main {
 
             cb1.setNombrePropietario("Kevin");
             cb1.setNumCuenta("789456123");
-            cb1.setMonto(BigDecimal.valueOf(200));
+            cb1.setMonto(BigDecimal.valueOf(500));
+            //this.cbs.insertar(cb1);
 
             CuentaBancaria cb2 = new CuentaBancaria();
 
             cb2.setNombrePropietario("Ronald");
             cb2.setNumCuenta("123456789");
-            cb2.setMonto(BigDecimal.valueOf(400));
+            cb2.setMonto(BigDecimal.valueOf(600));
+            //this.cbs.insertar(cb2);
 
-            this.ts.realizarTransferencia(cb1, cb2, BigDecimal.valueOf(200));
+            System.out.println(this.cbs.buscarPorNum(cb1.getNumCuenta()).getNombrePropietario());
+
+            this.ts.realizarTransferencia(cb1.getNumCuenta(), cb2.getNumCuenta(), BigDecimal.valueOf(200));
 
             return 0;
         }

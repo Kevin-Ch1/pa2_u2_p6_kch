@@ -8,6 +8,7 @@ import ec.edu.uce.domain.model.Transferencia;
 import ec.edu.uce.domain.repository.TransferenciaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 public class TransferenciaService {
@@ -25,7 +26,12 @@ public class TransferenciaService {
         return this.transferenciaRepository.seleccionarPorId(id);
     }
 
-    public void realizarTransferencia(CuentaBancaria cuentaOrigen, CuentaBancaria cuentaDestino, BigDecimal monto) {
+    @Transactional
+    public void realizarTransferencia(String numCuentaOrigen, String numCuentaDestino, BigDecimal monto) {
+
+        CuentaBancaria cuentaOrigen = this.cbs.buscarPorNum(numCuentaOrigen);
+        CuentaBancaria cuentaDestino = this.cbs.buscarPorNum(numCuentaDestino);
+
         if (cuentaOrigen.getMonto().compareTo(monto) > 0) {
             BigDecimal retiroCuenta = cuentaOrigen.getMonto().subtract(monto);
             BigDecimal añadirCuenta = cuentaDestino.getMonto().add(monto);
